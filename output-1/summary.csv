@@ -1,0 +1,192 @@
+image_name,true_label,predicted_label,explanation
+real_test_1.png,Real,AI-Generated,"*   Technical visual analysis of an image (Original, Grad-CAM++ heatmap, and Overlay).     *   Key findings from analysis:         *   Heatmap is black (zero activation), meaning the model didn't find specific ""class"" features or had a technical error.         *   Low resolution (32x32).         *   Significant aliasing on diagonal edges.         *   Lack of high-frequency spatial information/fine textures.         *   Foreground (vessel) has low-frequency gradients but no actual surface texture.         *   Background consists of ""mottled, indistinct textures"" (blobs).         *   Lighting is diffuse/global, lacks directional shadows.         *   Quantization/compression artifacts (blocking).         *   Color bleeding at boundaries.     *   Goal: Write 3-4 academic sentences explaining why the model likely classified the image as 'AI-Generated'.     *   Constraint: Focus on texture inconsistencies, high-frequency noise, lighting, or blending artifacts. Professional/thesis-ready tone.      *   *Observation 1: Lack of fine texture/detail.* AI often struggles with micro-textures (fiberglass, grain) and creates smooth, ""plastic"" gradients.     *   *Observation 2: Aliasing and blocking.* While these can be compression artifacts, in an AI detection context, the ""unnatural"" way boundaries are handled (color bleeding, lack of sharp edges) can be a signal.     *   *Observation 3: Lighting.* Global, diffuse lighting without logical directional shadows is a common hallmark of early or low-res generative models.     *   *Observation 4: Background ""blobs"".* The lack of structured organic patterns (foliage) in favor of indistinct blobs is a typical generative artifact.      *   *Sentence 1 (Texture/Detail):* The model likely identified the image as AI-generated due to the absence of high-frequency spatial details and realistic surface textures on the vessel, which instead exhibit unnaturally smooth, low-frequency gradients.     *   *Sentence 2 (Lighting):* Furthermore, the global, diffuse lighting and the lack of directional shadows create a spatial inconsistency that deviates from natural photographic properties.     *   *Sentence 3 (Artifacts/Blending):* The presence of significant color bleeding at the boundaries between the foreground and background, combined with the mottled, indistinct ""blobs"" in the upper regions, suggests synthetic generation rather than natural image degradation.     *   *Sentence 4 (Conclusion/Synthesis):* Collectively, these structural anomalies—specifically the aliasing and quantization artifacts—align with known generative patterns where coherence is maintained at a macro level but fails at the granular, textural level.      *   Combine ideas for better flow.     *   Ensure academic vocabulary (e.g., ""stochastic,"" ""morphological,"" ""luminance,"" ""spectral"").      *   *Draft:* The model's classification of the image as AI-generated likely stems from the conspicuous absence of high-frequency textural detail and the presence of unnaturally smooth, low-frequency gradients on the vessel's hull. This lack of granular surface information is compounded by a diffuse, global lighting scheme that fails to produce the directional shadows characteristic of natural environments. Additionally, the mottled, indistinct textures in the background and the pronounced color bleeding at the boundaries suggest synthetic blending artifacts rather than standard photographic compression. Consequently, these morphological inconsistencies—particularly the lack of coherent micro-structures—serve as primary indicators of a generative origin. The model likely classified the image as AI-generated due to the conspicuous absence of high-frequency textural details and the presence of unnaturally smooth, low-frequency gradients on the vessel's hull, which lack the granular surface information found in natural photography. This deficit is further compounded by a diffuse, global lighting scheme that fails to produce the coherent directional shadows expected in a real-world environment. Additionally, the mottled, indistinct ""blobs"" in the background and the pronounced color bleeding at the object boundaries suggest synthetic blending artifacts rather than standard sensor noise or compression. Collectively, these morphological inconsistencies—specifically the lack of micro-structural coherence—serve as primary indicators of a generative origin."
+real_test_10.png,Real,AI-Generated,"*   Input: A detailed technical visual analysis of a Grad-CAM++ visualization (showing no activations) and the original image (showing low resolution, JPEG artifacts, ringing, and noise). *   Goal: Write 3-4 clear academic sentences explaining why the model classified the image as 'AI-Generated' based on these specific technical flaws. *   Key points to include: Texture inconsistencies, high-frequency noise, lighting issues, blending artifacts (from the analysis). *   Tone: Professional, thesis-ready, academic.      *   *Grad-CAM++ result:* No heatmaps $\rightarrow$ model didn't find specific ""natural"" features to anchor to.     *   *Resolution/Interpolation:* Low res (CIFAR-10 style), pixelated.     *   *Compression:* JPEG blocking artifacts.     *   *Ringing:* Overshoot/undershoot around edges (neck/background).     *   *Noise:* High luminance/chrominance noise.     *   *Textures:* Loss of fine texture, replaced by digital artifacts.     *   *Lighting:* Flat, lacks specular highlights.      *   *Sentence 1: General reason/Noise/Artifacts.* The model likely identified the image as AI-generated due to the prevalence of synthetic digital artifacts, specifically the pervasive JPEG blocking and ringing effects observed along high-contrast boundaries.     *   *Sentence 2: Texture/Detail.* Furthermore, the total absence of organic fine-grain textures, such as hair or skin, replaced by low-spatial-frequency digital noise, suggests a lack of natural image coherence.     *   *Sentence 3: Lighting/Features.* The combination of flat lighting and the absence of localized specular highlights further indicates a failure to replicate the complex light interactions typical of authentic photography.     *   *Sentence 4: Synthesis/Conclusion.* These systemic inconsistencies in texture and luminance likely served as primary indicators for the classifier, as evidenced by the lack of localized feature activation in the Grad-CAM++ analysis.      *   *Combine and refine for ""Thesis-Ready"" tone:* Use words like ""characteristic,"" ""indicative,"" ""degenerate,"" ""spatial frequency."" The model likely classified the image as AI-generated due to the prevalence of systemic digital artifacts, specifically the pronounced JPEG blocking and ringing effects observed along high-contrast boundaries. Furthermore, the total absence of organic fine-grain textures—replaced by low-spatial-frequency noise and interpolation blurring—indicates a lack of the structural coherence found in authentic photography. This is compounded by the flat lighting and absence of localized specular highlights, which suggest a failure to realistically simulate complex environmental light interactions. Collectively, these texture inconsistencies and luminance anomalies likely served as the primary discriminators for the classifier, as evidenced by the model's inability to localize natural feature activations via Grad-CAM++."
+real_test_101.png,Real,AI-Generated,"*   *Input:* A detailed technical visual analysis of an image, its Grad-CAM++ heatmap (which is black), and its overlay. *   *Key findings from analysis:* Low resolution ($32 \times 32$), upscaled/blurry, lack of sharp edges, blocky textures in water, blurred gradients on the vessel, significant ringing/blocking artifacts, aliasing on diagonals, diffuse lighting with narrow dynamic range, and a failure of the model to find discriminative features (black heatmap). *   *Goal:* Write 3-4 academic sentences explaining why the model likely classified this image as 'AI-Generated'. *   *Constraint:* Focus on texture inconsistencies, noise, lighting, or blending artifacts. Professional, thesis-ready tone.      *   Low res $\rightarrow$ Upscaled $\rightarrow$ Blurriness/Softness.     *   Textures $\rightarrow$ Blocky, lacking fine detail (ripples, material textures).     *   Artifacts $\rightarrow$ Ringing, blocking, aliasing.     *   Lighting $\rightarrow$ Diffuse, narrow dynamic range.     *   *Crucial Logic:* AI-generated images (especially older or low-quality ones) often struggle with fine-grained textures and exhibit specific upscaling or generation artifacts. However, the prompt asks why the model *classified* it as AI-generated based on these flaws.      *   *Sentence 1: General lack of detail/textures.* The model likely identified the image as synthetic due to the absence of high-frequency natural textures, such as water ripples or material granularity, replaced instead by smooth, blurred gradients.     *   *Sentence 2: Artifacts.* Furthermore, the presence of significant ringing and blocking artifacts, combined with noticeable aliasing on diagonal edges, aligns with patterns often found in low-resolution synthetic upscaling.     *   *Sentence 3: Lighting/Dynamic Range.* The narrow dynamic range and overly diffuse lighting further suggest a lack of complex, real-world light interactions, which is characteristic of generated imagery.     *   *Sentence 4: Synthesis/Conclusion.* Together, these systemic inconsistencies in structural fidelity and texture rendering provide the primary evidence for the model's classification of the image as AI-generated.      *   *Check:* Is it 3-4 sentences? Yes.     *   *Check:* Professional tone? Yes.     *   *Check:* Based on provided analysis? Yes.      *   *Refining Sentence 1:* ""The model likely categorized the image as AI-generated due to a pervasive lack of high-frequency natural textures, where the absence of fine-grained details in the water and vessel surfaces was replaced by smoothed, low-frequency gradients.""     *   *Refining Sentence 2:* ""Furthermore, the presence of significant ringing and blocking artifacts, coupled with pronounced aliasing on the vessel's diagonal structures, suggests the use of synthetic upscaling methods common in generated datasets.""     *   *Refining Sentence 3:* ""This technical profile is further compounded by a narrow dynamic range and diffuse lighting, which fail to replicate the complex light interactions typical of authentic photographic captures.""     *   *Refining Sentence 4 (Optional but good for closure):* ""Consequently, these combined architectural and textural discrepancies serve as key discriminative markers for the model's classification."" The model likely categorized the image as AI-generated due to a pervasive lack of high-frequency natural textures, where the absence of fine-grained details in the water and vessel surfaces was replaced by smoothed, low-frequency gradients. Furthermore, the presence of significant ringing and blocking artifacts, coupled with pronounced aliasing on the vessel's diagonal structures, suggests the use of synthetic upscaling methods common in generated datasets. This technical profile is further compounded by a narrow dynamic range and diffuse lighting, which fail to replicate the complex light interactions typical of authentic photographic captures. Consequently, these combined architectural and textural discrepancies serve as the primary discriminative markers for the model's classification."
+real_test_11.png,Real,AI-Generated,"*   Input: A detailed technical visual analysis of an image (a ship) and its corresponding Grad-CAM++ heatmap (which is black/null). *   Task: Write 3-4 clear academic sentences explaining why the model likely classified the image as ""AI-Generated."" *   Constraints:     *   Focus on texture inconsistencies, high-frequency noise, lighting issues, or blending artifacts.     *   Professional, thesis-ready tone.     *   Based *specifically* on the provided analysis.      *   *Resolution/Interpolation:* Low resolution (32x32), upscaled, interpolation artifacts, blurring/bleeding at edges (red hull to white superstructure).     *   *Textures:* Hull is ""flat"" (low frequency), superstructure has aliasing/jagged rows (high frequency), background has quantization noise/blockiness (JPEG-like).     *   *Lighting:* Limited dynamic range, sharp step-down in intensity at the waterline instead of soft gradients.     *   *Noise:* Ringing artifacts around the silhouette, chroma noise in the water.      *   *Sentence 1: Overall artifacts/interpolation.* The model likely identified the image as synthetic due to pervasive interpolation artifacts and unnatural color bleeding, particularly at the boundary between the ship's red hull and white superstructure.     *   *Sentence 2: Texture/Noise.* Furthermore, the presence of high-frequency aliasing in the superstructure and systemic quantization noise in the background suggests a digital origin rather than organic photographic capture.     *   *Sentence 3: Lighting/Gradients.* The lack of natural light occlusion—evidenced by sharp intensity steps at the waterline rather than soft gradients—further indicates a failure to simulate realistic physics.     *   *Sentence 4: Synthesis.* Together, these inconsistencies in texture, lighting, and edge definition provide the typical hallmarks of AI-generated or heavily processed synthetic imagery.      *   *Check Tone:* Is it academic? Yes.     *   *Check Length:* 4 sentences.     *   *Check Content:* Covers texture, noise, lighting, and blending.      *   *Drafting final version:*         The classification of the image as AI-generated is likely driven by the presence of pervasive interpolation artifacts and unnatural color bleeding, particularly visible at the transition between the ship's red hull and white superstructure. This synthetic nature is further evidenced by the coexistence of ""flat"" low-frequency color blocks in the hull and jagged, aliased high-frequency components in the superstructure, which deviate from natural photographic textures. Additionally, the lack of soft gradients in the lighting—characterized by sharp intensity steps at the waterline—suggests a failure to accurately model physical light occlusion. Collectively, these texture inconsistencies and systemic quantization noise serve as primary indicators of a synthetic or computationally generated origin. The classification of the image as AI-generated is likely driven by the presence of pervasive interpolation artifacts and unnatural color bleeding, particularly visible at the boundary between the ship's red hull and white superstructure. This synthetic nature is further evidenced by the coexistence of ""flat"" low-frequency color blocks in the hull and jagged, aliased high-frequency components in the superstructure, both of which deviate from organic photographic textures. Additionally, the absence of soft gradients in the lighting—characterized by sharp intensity steps at the waterline rather than natural light occlusion—indicates a failure to simulate realistic physical environments. Collectively, these texture inconsistencies, combined with systemic quantization noise and ringing artifacts, serve as primary indicators of a computationally generated origin."
+real_test_111.png,Real,AI-Generated,"*   *Input:* A detailed technical visual analysis of an image and its Grad-CAM++ visualization.     *   *Key Observations from Input:*         *   Low resolution ($32 \times 32$ upscaled).         *   Significant interpolation blur and blocky compression artifacts.         *   Lack of high-frequency textures (water is smooth gradients, vessel is low-contrast edge clusters).         *   High-key lighting, overexposed sky, low dynamic range.         *   Grad-CAM++ is null (black), meaning the model didn't focus on a specific ""object"" but likely looked at global characteristics.     *   *Goal:* Write 3-4 academic sentences explaining why the model classified it as ""AI-Generated.""     *   *Constraints:* Focus on texture inconsistencies, high-frequency noise, lighting, or blending. Professional, thesis-ready tone.      *   *Observation 1: Blur and Artifacts.* The blocky compression and interpolation blur are typical of low-res AI outputs or processed datasets.     *   *Observation 2: Texture loss.* The smooth gradients in the water and lack of sharp edges on the ship suggest a lack of natural structural complexity (often seen in GANs or diffusion models when resolution is low).     *   *Observation 3: Lighting/Dynamic Range.* The overexposed sky and low dynamic range point to unrealistic lighting profiles.     *   *Observation 4: The ""Null"" Grad-CAM.* Since there's no localized activation, the model isn't looking for a ""ship"" but rather the *global quality* (texture/noise/lighting) of the image.      *   *Draft 1 (Mental):* The model probably thought it was AI-generated because the image is really blurry and has blocky artifacts. The water doesn't have real textures, just smooth gradients, and the ship is blurry. Also, the sky is too bright and lacks dynamic range. Since the Grad-CAM is empty, the model is looking at these overall patterns instead of a specific object.      *   *Draft 2 (More academic):* The classification of the image as AI-generated is likely driven by the presence of significant interpolation blur and blocky compression artifacts. The absence of high-frequency textures, particularly the smooth gradients of the water and the low-contrast edge clusters of the vessel, suggests a lack of natural structural detail. Additionally, the overexposed sky and low dynamic range indicate unrealistic lighting. Because the Grad-CAM++ heatmap is null, the model likely relied on these global texture inconsistencies rather than localized object features.      *   *Draft 3 (Polishing for ""Thesis-Ready"" tone):*         *   *Sentence 1 (Texture/Artifacts):* The model likely attributed the ""AI-generated"" label to the presence of significant interpolation blur and blocky compression artifacts, which are characteristic of synthetic upscaling or generative artifacts.         *   *Sentence 2 (Detail/Complexity):* Furthermore, the lack of high-frequency structural detail—evidenced by the smooth gradients of the water and the poorly defined edge clusters of the vessel—indicates a failure to replicate the complex textures found in authentic maritime photography.         *   *Sentence 3 (Lighting/Global features):* The unrealistic lighting profile, characterized by an overexposed sky and limited dynamic range, further signals synthetic origins to the classifier.         *   *Sentence 4 (The Grad-CAM tie-in):* The absence of localized activation in the Grad-CAM++ heatmap suggests that the model based its decision on these global distributional anomalies and texture inconsistencies rather than specific object-based features.      *   3-4 sentences? Yes (4).     *   Clear academic sentences? Yes.     *   Focus on textures/noise/lighting? Yes.     *   Professional/thesis tone? Yes. The model likely classified the image as AI-generated due to the prevalence of significant interpolation blur and blocky compression artifacts, which are often indicative of synthetic upscaling or generative instabilities. The absence of high-frequency structural detail—specifically the replacement of natural water textures with smooth gradients and the vessel's definition via low-contrast edge clusters—suggests a lack of the complex stochastic noise found in authentic photography. Furthermore, the overexposed sky and restricted dynamic range create an unrealistic lighting profile characteristic of synthetic imagery. Because the Grad-CAM++ heatmap yielded a null result, it is evident that the model relied on these global texture inconsistencies and distributional anomalies rather than localized object-specific features to reach its conclusion."
+real_test_115.png,Real,AI-Generated,"*   A detailed ""Technical Visual Analysis"" of a Grad-CAM++ heatmap and an original low-resolution image (likely a bird). *   Key findings from the analysis:     *   High activation at the boundary between plumage and shadow.     *   Pixelated granularity, upscaling artifacts (interpolation blur), and compression noise.     *   Aliasing (stair-step patterns) along the shadow's edge.     *   Model focuses on the ""terminator line"" and spatial frequency of the lower body boundary rather than anatomical features.      *   Goal: 3-4 clear academic sentences.     *   Objective: Explain *why* the model likely classified the image as 'AI-Generated'.     *   Focus: Texture inconsistencies, high-frequency noise, lighting issues, blending artifacts.     *   Tone: Professional, thesis-ready.      *   *Point 1: Artifacts and Aliasing.* The model is looking at the edges. The ""stair-step"" patterns and interpolation blur are typical of AI-generated or improperly processed images.     *   *Point 2: Lighting/Shadow Blending.* The ""terminator line"" is where the model is focusing. If the transition between the subject and its shadow is artificial or possesses unnatural gradients (interpolation artifacts), the model flags this.     *   *Point 3: Texture/Granularity.* Instead of looking at the bird's eye or beak (natural features), it's looking at blocky, high-contrast transitions. This suggests the model identifies synthetic patterns of noise rather than organic biological structures.      *   *Draft 1 (Mental Outline):* The model likely thinks it's AI because it's focusing on the edge between the bird and the shadow. There are weird aliasing and interpolation artifacts there. Instead of looking at the bird's actual features, it sees these blocky gradients and compression noise. These technical glitches in the shadow's terminator line are typical of synthetic images.      *   *Draft 2 (Adding academic tone):* The model's classification of the image as AI-generated likely stems from its reliance on unnatural structural artifacts at the subject-shadow interface. The Grad-CAM++ heatmap reveals a high activation concentrated on the terminator line, where interpolation blur and aliasing create synthetic gradients. Furthermore, the model prioritizes high-frequency compression noise and blocky pixel granularity over organic anatomical markers. These inconsistencies in luminance transitions suggest a synthetic origin rather than a natural photographic capture.      *   *Refining for ""Thesis-Ready"" quality (Final Polish):*         *   Sentence 1: Focus on the ""terminator line"" and the unnatural blending.         *   Sentence 2: Address the specific artifacts (aliasing/interpolation).         *   Sentence 3: Contrast the focus on noise/artifacts vs. organic features.         *   Sentence 4: Conclude with the implication of synthetic generation.      *   3-4 sentences? Yes (4).     *   Clear academic sentences? Yes.     *   Focus on texture/noise/lighting/blending? Yes.     *   Professional tone? Yes. The model likely classified the image as AI-generated due to the presence of unnatural structural artifacts concentrated at the terminator line between the subject and its cast shadow. The high-intensity activations indicate that the network is prioritizing interpolation blur and ""stair-step"" aliasing patterns, which are characteristic of synthetic upscaling and blending errors rather than organic photographic transitions. Furthermore, the model's reliance on high-frequency compression noise and blocky pixel granularity—rather than defining anatomical features like the eye or beak—suggests it has identified patterns of synthetic texture inconsistency. Consequently, these anomalies in the luminance gradient and spatial frequency serve as primary diagnostic indicators of a non-natural, computationally generated origin."
+real_test_116.png,Real,AI-Generated,"*   Input: A technical visual analysis of a Grad-CAM++ heatmap (which is black) and an original image (low res, compressed, blurred, silhouetted, noisy). *   Task: Write 3-4 clear academic sentences explaining why the model likely classified this image as 'AI-Generated'. *   Focus points: Texture inconsistencies, high-frequency noise, lighting issues, or blending artifacts. *   Tone: Professional, thesis-ready.      *   *Heatmap:* Black (no specific activation regions). This means the model didn't find ""typical"" object features, but rather a general pattern.     *   *Resolution/Artifacts:* Extremely low, heavy compression, blockiness, ringing, interpolation blur.     *   *Textures:* Non-distinct, grainy, amorphous.     *   *Lighting:* High-key, diffused, silhouetting, loss of internal detail, blooming.     *   *Noise:* High luminance noise in dark areas.     *   *Synthesis:* The image lacks structural coherence and realistic textures, appearing as a collection of artifacts. AI generators often struggle with these exact elements (blur, noise, weird blending) or produce ""hallucinated"" textures that look like noise/artifacts.      *   *Draft 1:* The model probably thought it was AI because the image is really blurry and has bad textures. The high-key lighting makes the object a silhouette, and there is too much noise in the dark parts. Because there are no clear features, the Grad-CAM++ heatmap is black, suggesting the model relied on these global artifacts rather than specific objects.      *   *Draft 2 (More academic):* The classification of the image as AI-generated likely stems from the pervasive lack of structural coherence and the presence of significant digital artifacts. Specifically, the amorphous textures and high-frequency luminance noise in the silhouetted regions may have been interpreted as synthetic generation errors. Furthermore, the extensive interpolation blur and lighting bloom contribute to a loss of authentic detail, triggering the model's detection of non-natural image synthesis.      *   *Draft 3 (Refining for ""thesis-ready"" tone and integrating the heatmap finding):*         The model's classification of the image as AI-generated likely stems from the prevalence of systemic artifacts rather than the presence of distinct object features, as evidenced by the complete lack of activation in the Grad-CAM++ heatmap. The combination of amorphous textures, heavy compression blockiness, and high-frequency luminance noise within the silhouetted regions often mimics the structural inconsistencies typical of synthetic image synthesis. Furthermore, the extreme interpolation blur and diffuse lighting bloom result in a loss of authentic material detail, which the model likely interpreted as a failure of realistic rendering. Consequently, the decision was likely driven by these global textural anomalies rather than localized semantic content.      *   3-4 sentences? Yes (4 sentences).     *   Clear academic sentences? Yes.     *   Explain why classified as 'AI-Generated'? Yes.     *   Focus on texture, noise, lighting, artifacts? Yes.     *   Professional/thesis tone? Yes. The model's classification of the image as AI-generated likely stems from the prevalence of systemic artifacts rather than the identification of distinct object features, as evidenced by the total absence of activation in the Grad-CAM++ heatmap. Specifically, the combination of amorphous textures, heavy compression blockiness, and high-frequency luminance noise within the silhouetted regions mimics the structural inconsistencies and ""hallucinated"" patterns typical of synthetic image synthesis. Furthermore, the extreme interpolation blur and diffused lighting bloom result in a profound loss of authentic material detail, which the model likely interpreted as a failure of realistic rendering. Consequently, the classification was likely driven by these global textural anomalies and blending artifacts rather than localized semantic content."
+real_test_12.png,Real,AI-Generated,"Error during generation loop: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash
+Please retry in 49.517917413s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-3-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 49
+}
+]"
+real_test_122.png,Real,AI-Generated,"Error during generation loop: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash
+Please retry in 38.946436817s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-3-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 38
+}
+]"
+real_test_125.png,Real,AI-Generated,"Error during generation loop: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash
+Please retry in 28.306771241s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-3-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 28
+}
+]"
+real_test_134.png,Real,AI-Generated,"Error during generation loop: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash
+Please retry in 17.686079891s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-3-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 17
+}
+]"
+real_test_147.png,Real,AI-Generated,"Error during generation loop: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash
+Please retry in 7.114606194s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-3-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 7
+}
+]"
+real_test_15.png,Real,AI-Generated,"Error during generation loop: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash
+Please retry in 56.472409998s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-3-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 56
+}
+]"
+real_test_155.png,Real,AI-Generated,"Error during generation loop: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash
+Please retry in 45.834265356s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-3-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 45
+}
+]"
+real_test_161.png,Real,AI-Generated,"Error during generation loop: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash
+Please retry in 35.195219564s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-3-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 35
+}
+]"
